@@ -60,8 +60,10 @@ class EngineOnDeviceTest {
         assertTrue("$format not decoded", found.isNotEmpty())
         val (text, fmt) = found.first()
         assertTrue("$format format $fmt", fmt in expectedFormat)
-        val key = v.normalized.filter { it.isDigit() }.ifEmpty { v.normalized.filter { it.isLetter() } }.takeLast(5)
-        assertTrue("$format text '$text' vs '${v.normalized}'", text.contains(key))
+        // Compare letters and digits only: scanners may add/remove start-stop or GS1 markers.
+        val clean = { s: String -> s.replace(Regex("\\(\\d{2,4}\\)"), { it.value.filter(Char::isDigit) }).filter { it.isLetterOrDigit() } }
+        val expected = clean(v.normalized).trim('A', 'B', 'C', 'D').takeLast(8)
+        assertTrue("$format text '$text' vs '${v.normalized}'", clean(text).contains(expected))
     }
 
     @Test fun ean13() = roundTrip(CodeFormat.EAN_13, "590123412345", "EAN_13")
@@ -71,7 +73,7 @@ class EngineOnDeviceTest {
     @Test fun code128() = roundTrip(CodeFormat.CODE_128, "SMART-SCAN-128", "CODE_128")
     @Test fun code39() = roundTrip(CodeFormat.CODE_39, "SCAN39", "CODE_39")
     @Test fun code93() = roundTrip(CodeFormat.CODE_93, "CODE-93", "CODE_93")
-    @Test fun codabar() = roundTrip(CodeFormat.CODABAR, "A40156B", "CODABAR")
+    @Test fun codabar() = roundTrip(CodeFormat.CODABAR, "A12345678B", "CODABAR")
     @Test fun itf() = roundTrip(CodeFormat.ITF, "12345678", "ITF")
     @Test fun itf14() = roundTrip(CodeFormat.ITF_14, "1540014128876", "ITF_14")
     @Test fun gs1() = roundTrip(CodeFormat.GS1_128, "(01)09501101530003(17)271231(10)ABC123", "GS1_128", "CODE_128")

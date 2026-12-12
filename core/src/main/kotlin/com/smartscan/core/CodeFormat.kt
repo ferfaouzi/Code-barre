@@ -17,7 +17,7 @@ enum class CodeFormat(
     CODE_128("Code 128", false, false, "SMART-SCAN-128"),
     CODE_39("Code 39", false, false, "SCAN39"),
     CODE_93("Code 93", false, false, "CODE-93"),
-    CODABAR("Codabar", false, false, "A40156B"),
+    CODABAR("Codabar", false, false, "A12345678B"),
     CODE_11("Code 11", false, true, "123-4552"),
     ITF_14("ITF-14", false, true, "1540014128876"),
     ITF("ITF", false, true, "12345678"),

@@ -60,7 +60,7 @@ object ScanFormats {
     /** GS1-128 is reported as Code 128; ITF with 14 digits is ITF-14. */
     fun refine(format: String, raw: Barcode?): String = when {
         format == "ITF" && raw?.rawValue?.length == 14 -> "ITF_14"
-        format == "CODE_128" && raw?.rawValue?.startsWith("\u001d") == true -> "GS1_128"
+        format == "CODE_128" && raw?.rawValue?.let { it.startsWith("]C1") || it.startsWith("\u001d") } == true -> "GS1_128"
         else -> format
     }
 }

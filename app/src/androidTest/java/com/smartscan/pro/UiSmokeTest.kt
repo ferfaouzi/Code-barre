@@ -11,6 +11,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.hasScrollAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -81,7 +82,7 @@ class UiSmokeTest {
         back()
         openTile("Series Creation")
         rule.onNodeWithText("Numbered sequence").performClick()
-        rule.onNodeWithText("Generate").performClick()
+        rule.onNodeWithText("Generate").performScrollTo().performClick()
         rule.waitUntilAtLeastOneExists(hasText("codes created", substring = true), 15_000)
         back()
     }
