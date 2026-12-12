@@ -116,7 +116,7 @@ class ScannerViewModel(app: Application) : AndroidViewModel(app) {
     fun scanImage(uri: Uri) {
         viewModelScope.launch {
             galleryBusy = true
-            val found = ImageScanner.scan(getApplication(), uri)
+            val found = ImageScanner.scan(getApplication<Application>(), uri)
             galleryBusy = false
             when (found.size) {
                 0 -> _events.tryEmit(ScanEvent.NothingFound)

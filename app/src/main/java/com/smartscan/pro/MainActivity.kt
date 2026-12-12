@@ -52,7 +52,7 @@ class MainActivity : AppCompatActivity() {
         parse(intent)?.let { launchRequest = it }
     }
 
-    private fun parse(intent: Intent?): LaunchRequest? = when (intent?.action) {
+    private fun parse(intent: Intent?): LaunchRequest? = if (intent == null) null else when (intent.action) {
         ACTION_SCAN -> LaunchRequest.Scan
         ACTION_CREATE_QR -> LaunchRequest.CreateQr
         Intent.ACTION_SEND -> {

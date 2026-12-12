@@ -169,7 +169,7 @@ private fun rememberExportLabels(): ExportLabels {
 fun HistoryScreen(onBack: () -> Unit, onOpen: (Long) -> Unit) {
     val vm: HistoryViewModel = viewModel()
     val context = LocalContext.current
-    val items by vm.items.collectAsStateWithLifecycle()
+    val rows by vm.items.collectAsStateWithLifecycle()
     val query by vm.query.collectAsStateWithLifecycle()
     val filter by vm.filter.collectAsStateWithLifecycle()
     var selected by remember { mutableStateOf(setOf<Long>()) }
@@ -201,9 +201,9 @@ fun HistoryScreen(onBack: () -> Unit, onOpen: (Long) -> Unit) {
         onBack = if (selecting) ({ selected = emptySet() }) else onBack,
         actions = {
             if (selecting) {
-                IconButton(onClick = { selected = items.map { it.id }.toSet() }) { Icon(Icons.Rounded.SelectAll, stringResource(R.string.select_all)) }
+                IconButton(onClick = { selected = rows.map { it.id }.toSet() }) { Icon(Icons.Rounded.SelectAll, stringResource(R.string.select_all)) }
                 IconButton(onClick = {
-                    val text = items.filter { it.id in selected }.joinToString("\n") { it.content }
+                    val text = rows.filter { it.id in selected }.joinToString("\n") { it.content }
                     Exporter.shareText(context, text)
                 }) { Icon(Icons.Rounded.Share, stringResource(R.string.share)) }
                 IconButton(onClick = { confirmDeleteSelected = true }) { Icon(Icons.Rounded.Delete, stringResource(R.string.delete)) }
@@ -242,7 +242,7 @@ fun HistoryScreen(onBack: () -> Unit, onOpen: (Long) -> Unit) {
                     }
                 }
             }
-            if (items.isEmpty()) {
+            if (rows.isEmpty()) {
                 Column(Modifier.fillMaxSize().padding(32.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
                     IconBadge(Icons.Rounded.History, size = 72.dp)
                     Spacer(Modifier.size(12.dp))
@@ -254,7 +254,7 @@ fun HistoryScreen(onBack: () -> Unit, onOpen: (Long) -> Unit) {
                     contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    items(items, key = { it.id }) { item ->
+                    items(rows, key = { it.id }) { item ->
                         HistoryRow(
                             item = item,
                             selected = item.id in selected,
