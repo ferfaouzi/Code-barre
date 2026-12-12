@@ -78,7 +78,7 @@ interface HistoryDao {
     suspend fun deleteAll()
 }
 
-@Database(entities = [HistoryEntity::class], version = 1, exportSchema = true)
+@Database(entities = [HistoryEntity::class], version = 1, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun history(): HistoryDao
 
