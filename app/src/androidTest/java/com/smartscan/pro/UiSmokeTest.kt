@@ -4,6 +4,7 @@ import android.Manifest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
@@ -82,7 +83,7 @@ class UiSmokeTest {
         back()
         openTile("Series Creation")
         rule.onNodeWithText("Numbered sequence").performClick()
-        rule.onNodeWithText("Generate").performScrollTo().performClick()
+        rule.onNode(hasText("Generate", substring = true) and hasClickAction()).performScrollTo().performClick()
         rule.waitUntilAtLeastOneExists(hasText("codes created", substring = true), 15_000)
         back()
     }
