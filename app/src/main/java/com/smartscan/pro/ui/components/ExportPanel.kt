@@ -20,7 +20,7 @@ import androidx.compose.material.icons.rounded.PictureAsPdf
 import androidx.compose.material.icons.rounded.Print
 import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.Chat
+import androidx.compose.material.icons.automirrored.rounded.Chat
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -157,7 +157,7 @@ fun ShareButtons(enabled: Boolean, onShare: (ShareTarget) -> Unit) {
             Icon(Icons.Rounded.Share, null, Modifier.size(18.dp)); Text("  " + stringResource(R.string.share))
         }
         OutlinedButton(onClick = { onShare(ShareTarget.WHATSAPP) }, enabled = enabled) {
-            Icon(Icons.Rounded.Chat, null, Modifier.size(18.dp)); Text("  WhatsApp")
+            Icon(Icons.AutoMirrored.Rounded.Chat, null, Modifier.size(18.dp)); Text("  WhatsApp")
         }
         Box {
             OutlinedButton(onClick = { menu = true }, enabled = enabled) { Text(stringResource(R.string.more_share)) }

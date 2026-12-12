@@ -27,6 +27,7 @@ android {
         versionCode = 1
         versionName = "1.0.0"
         vectorDrawables { useSupportLibrary = true }
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // Only ship the 10 supported languages (keeps the APK small).
         resourceConfigurations += listOf("en", "fr", "ar", "es", "de", "it", "pt", "tr", "zh", "ja")
     }
@@ -118,4 +119,11 @@ dependencies {
     implementation(libs.mlkit.barcode)
 
     testImplementation(libs.junit)
+
+    androidTestImplementation(platform(libs.compose.bom))
+    androidTestImplementation(libs.compose.ui.test.junit4)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.rules)
+    androidTestImplementation(libs.androidx.test.ext)
+    debugImplementation(libs.compose.ui.test.manifest)
 }

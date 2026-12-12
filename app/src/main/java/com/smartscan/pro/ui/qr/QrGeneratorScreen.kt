@@ -21,7 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AddPhotoAlternate
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.Call
-import androidx.compose.material.icons.rounded.Chat
+import androidx.compose.material.icons.automirrored.rounded.Chat
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Email
 import androidx.compose.material.icons.rounded.Language
@@ -78,7 +78,7 @@ fun qrIcon(t: QrType) = when (t) {
     QrType.PHONE -> Icons.Rounded.Call
     QrType.SMS -> Icons.Rounded.Sms
     QrType.EMAIL -> Icons.Rounded.Email
-    QrType.WHATSAPP -> Icons.Rounded.Chat
+    QrType.WHATSAPP -> Icons.AutoMirrored.Rounded.Chat
     QrType.LOCATION -> Icons.Rounded.Place
     QrType.EVENT -> Icons.Rounded.CalendarMonth
     QrType.SOCIAL -> Icons.Rounded.Public
