@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_scan"
+        android:shortcutId="scan"
+        android:shortcutShortLabel="@string/menu_scan">
+        <intent
+            android:action="com.smartscan.pro.SCAN"
+            android:targetClass="com.smartscan.pro.MainActivity"
+            android:targetPackage="com.smartscan.pro.worldwide" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_qr"
+        android:shortcutId="create_qr"
+        android:shortcutShortLabel="@string/menu_create_qr">
+        <intent
+            android:action="com.smartscan.pro.CREATE_QR"
+            android:targetClass="com.smartscan.pro.MainActivity"
+            android:targetPackage="com.smartscan.pro.worldwide" />
+    </shortcut>
+</shortcuts>
