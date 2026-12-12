@@ -51,11 +51,14 @@ object Texts {
     }
 
     @Composable
-    fun validationMessage(v: ValidationResult): String =
-        v.issues.joinToString("\n") { i ->
+    fun validationMessage(v: ValidationResult): String {
+        val lines = mutableListOf<String>()
+        for (i in v.issues) {
             val needsDetail = i == Issue.WRONG_LENGTH || i == Issue.CHECK_DIGIT_ADDED || i == Issue.CHECK_DIGIT_FIXED || i == Issue.TOO_LONG
-            if (needsDetail) stringResource(issue(i), v.detail) else stringResource(issue(i))
+            lines += if (needsDetail) stringResource(issue(i), v.detail) else stringResource(issue(i))
         }
+        return lines.joinToString("\n")
+    }
 
     @StringRes
     fun risk(r: RiskReason): Int = when (r) {

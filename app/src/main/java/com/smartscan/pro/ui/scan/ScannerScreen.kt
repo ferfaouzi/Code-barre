@@ -214,7 +214,7 @@ fun ScannerScreen(initialImage: Uri?, onBack: () -> Unit, onHistory: () -> Unit)
             Modifier.fillMaxWidth().statusBarsPadding().padding(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            RoundIcon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.back), onBack)
+            RoundIcon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.back), onClick = onBack)
             Spacer(Modifier.weight(1f))
             if (hasPermission) {
                 if (camera?.cameraInfo?.hasFlashUnit() == true) {
